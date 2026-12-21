@@ -1435,10 +1435,319 @@
       .hero-title h1 {
         letter-spacing: -0.025em;
       }
+
+      /* NEXIUM LOADER — refined 2D atom mark */
+      #loader {
+        isolation: isolate;
+        background: radial-gradient(
+          circle at 50% 43%,
+          #4a111d 0%,
+          #210b12 24%,
+          #0b070a 54%,
+          #050506 78%
+        );
+      }
+      #loader::before {
+        width: min(82vw, 680px);
+        border-color: #ff52672b;
+        box-shadow:
+          0 0 70px #ed39391c,
+          inset 0 0 70px #ed39391c;
+        animation: introOrbit 18s linear infinite;
+      }
+      #loader::after {
+        width: min(62vw, 500px);
+        border-color: #ff9eaa30;
+        box-shadow:
+          0 0 48px #ed39391c,
+          inset 0 0 48px #ed39391c;
+        animation-duration: 24s;
+      }
+      .intro-content {
+        gap: 22px;
+      }
+      .intro-atom {
+        width: clamp(112px, 17vw, 168px);
+        filter: drop-shadow(0 0 12px #ff405588) drop-shadow(0 0 34px #ed393966);
+        animation: atomSpin 8s linear infinite;
+        will-change: transform;
+      }
+      .intro-atom ellipse {
+        stroke-width: 3.7;
+      }
+      .intro-atom circle {
+        fill: #ffd0d8;
+        filter: drop-shadow(0 0 5px #ff4566) drop-shadow(0 0 13px #ff4566);
+      }
+      .intro-word {
+        font-size: clamp(40px, 9vw, 100px);
+        letter-spacing: 0.075em;
+        text-shadow:
+          0 0 12px #fff9,
+          0 0 30px #ff334d99,
+          0 0 72px #ed393977;
+      }
+      .intro-line {
+        width: min(54vw, 330px);
+        box-shadow:
+          0 0 18px #ff4055,
+          0 0 34px #ed393955;
+      }
+      .intro-caption {
+        letter-spacing: 0.48em;
+        color: #d0aeb6;
+      }
+      @media (max-width: 600px) {
+        .intro-atom {
+          width: clamp(104px, 30vw, 138px);
+        }
+        .intro-content {
+          gap: 18px;
+        }
+        .intro-word {
+          font-size: clamp(38px, 11vw, 62px);
+          letter-spacing: 0.055em;
+        }
+        .intro-caption {
+          font-size: 8px;
+          letter-spacing: 0.34em;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .intro-atom {
+          animation: none;
+        }
+      }
+
+      /* NEXIUM refinement: balanced header, framed brand, store and smooth auth */
+      .nav {
+        gap: clamp(18px, 3vw, 42px);
+        padding-left: clamp(22px, 3.2vw, 48px);
+        padding-right: clamp(22px, 3.2vw, 48px);
+      }
+      .brand {
+        gap: 12px;
+        padding: 10px 17px;
+        border: 1px solid #39252d;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #1d151a, #121216);
+        box-shadow:
+          inset 0 1px 0 #ffffff08,
+          0 0 22px #ed39390c;
+      }
+      .nav-right {
+        gap: clamp(16px, 2.2vw, 30px);
+      }
+      .online-badge {
+        margin-left: 4px;
+        padding-left: 15px;
+        padding-right: 15px;
+        border-color: #603541;
+        background: linear-gradient(145deg, #25151c, #151419);
+        box-shadow:
+          inset 0 1px 0 #ffffff0b,
+          0 0 18px #ed39391a;
+      }
+      .links {
+        gap: clamp(14px, 2vw, 26px);
+      }
+      .links .auth {
+        margin-left: 2px;
+        padding: 0 14px;
+        border: 1px solid #653541;
+        border-radius: 12px;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+      }
+      .auth {
+        border-color: #653541;
+        background: linear-gradient(145deg, #24151b, #151419);
+        color: #f3dfe4;
+        box-shadow: inset 0 1px 0 #ffffff0b;
+      }
+      .shop-panel {
+        position: relative;
+        overflow: hidden;
+      }
+      .shop-placeholder {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-top: 30px;
+        padding: 22px 24px;
+        border: 1px solid #57303b;
+        border-radius: 24px;
+        background: linear-gradient(110deg, #26151c, #151419 72%);
+        box-shadow:
+          inset 0 1px 0 #ffffff09,
+          0 14px 40px #0003;
+      }
+      .shop-mark {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 54px;
+        height: 54px;
+        border: 1px solid #a84256;
+        border-radius: 17px;
+        background: #35151f;
+        color: #ff9bad;
+        font:
+          900 25px Orbitron,
+          Inter,
+          sans-serif;
+        box-shadow: 0 0 24px #ed393922;
+      }
+      .shop-placeholder strong,
+      .shop-placeholder small {
+        display: block;
+      }
+      .shop-placeholder strong {
+        font-size: 13px;
+        letter-spacing: 1.4px;
+        color: #f5e9ec;
+      }
+      .shop-placeholder small {
+        margin-top: 7px;
+        color: #a98e96;
+        font-size: 12px;
+      }
+      .shop-status {
+        margin-left: auto;
+        padding: 10px 13px;
+        border: 1px solid #623541;
+        border-radius: 999px;
+        color: #ff9bad;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        white-space: nowrap;
+      }
+      /* Modal now fades and rises smoothly in both directions */
+      .auth-overlay {
+        display: flex;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.38s ease,
+          visibility 0.38s ease;
+      }
+      .auth-overlay.open {
+        display: flex;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      .auth-modal {
+        opacity: 0;
+        transform: translateY(24px) scale(0.965);
+        filter: blur(7px);
+        transition:
+          opacity 0.42s cubic-bezier(0.2, 0.8, 0.2, 1),
+          transform 0.48s cubic-bezier(0.2, 0.8, 0.2, 1),
+          filter 0.42s ease;
+        will-change: opacity, transform;
+      }
+      .auth-overlay.open .auth-modal {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+      .auth-close,
+      .auth-tab,
+      .auth-submit,
+      .auth-input,
+      .auth-forgot,
+      .auth-logout {
+        transition: all 0.22s ease;
+      }
+      .auth-tabs,
+      .auth-form {
+        animation: authContentIn 0.42s 0.08s both;
+      }
+      @keyframes authContentIn {
+        from {
+          opacity: 0;
+          transform: translateY(9px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (max-width: 850px) {
+        .nav {
+          gap: 12px;
+        }
+        .brand {
+          padding: 8px 12px;
+        }
+        .nav-right {
+          gap: 10px;
+        }
+      }
+      @media (max-width: 600px) {
+        .nav {
+          gap: 7px;
+        }
+        .brand {
+          gap: 7px;
+          padding: 7px 9px;
+          border-radius: 16px;
+        }
+        .nav-right {
+          gap: 6px;
+        }
+        .online-badge {
+          margin-left: 0;
+          padding-left: 7px;
+          padding-right: 7px;
+        }
+        .shop-placeholder {
+          gap: 12px;
+          padding: 17px 15px;
+          flex-wrap: wrap;
+        }
+        .shop-mark {
+          width: 44px;
+          height: 44px;
+        }
+        .shop-placeholder strong {
+          font-size: 10px;
+          letter-spacing: 0.8px;
+        }
+        .shop-placeholder small {
+          font-size: 10px;
+        }
+        .shop-status {
+          margin-left: 56px;
+          margin-top: -3px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .auth-overlay,
+        .auth-modal,
+        .auth-close,
+        .auth-tab,
+        .auth-submit,
+        .auth-input,
+        .auth-forgot,
+        .auth-logout {
+          transition: none;
+        }
+        .auth-tabs,
+        .auth-form {
+          animation: none;
+        }
+      }
     </style>
   </head>
-  <body class="intro-loading">
-    <div id="loader" aria-label="NEXIUM">
+  <body class="intro-ready">
+    <div id="loader" aria-label="NEXIUM" class="hide">
       <i class="intro-spark"></i><i class="intro-spark"></i
       ><i class="intro-spark"></i><i class="intro-spark"></i>
       <div class="intro-content">
@@ -1448,22 +1757,22 @@
           aria-label="Атом NEXIUM"
           role="img"
         >
-          <ellipse cx="50" cy="50" rx="43" ry="16" />
+          <ellipse cx="50" cy="50" rx="43" ry="16"></ellipse>
           <ellipse
             cx="50"
             cy="50"
             rx="43"
             ry="16"
             transform="rotate(60 50 50)"
-          />
+          ></ellipse>
           <ellipse
             cx="50"
             cy="50"
             rx="43"
             ry="16"
             transform="rotate(120 50 50)"
-          />
-          <circle cx="50" cy="50" r="7.5" />
+          ></ellipse>
+          <circle cx="50" cy="50" r="7.5"></circle>
         </svg>
         <div class="intro-word" aria-label="NEXIUM">
           <span>N</span><span>E</span><span>X</span><span>I</span><span>U</span
@@ -1473,33 +1782,38 @@
         <div class="intro-caption">NEXT GENERATION CLIENT</div>
       </div>
     </div>
-    <canvas id="stars"></canvas>
+    <canvas
+      id="stars"
+      width="715"
+      height="1307"
+      style="width: 715px; height: 1307px"
+    ></canvas>
     <header class="nav">
-      <a class="brand" href="#"
-        ><svg class="atom" viewBox="0 0 100 100">
-          <g fill="none" stroke="#ff7895" stroke-width="5.3">
-            <ellipse cx="50" cy="50" rx="43" ry="16" />
+      <a class="brand" href="#" aria-label="NEXIUM"
+        ><svg class="atom" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <g stroke="#ff718b" stroke-width="3.8">
+            <ellipse cx="50" cy="50" rx="43" ry="16"></ellipse>
             <ellipse
               cx="50"
               cy="50"
               rx="43"
               ry="16"
               transform="rotate(60 50 50)"
-            />
+            ></ellipse>
             <ellipse
               cx="50"
               cy="50"
               rx="43"
               ry="16"
               transform="rotate(120 50 50)"
-            />
+            ></ellipse>
           </g>
-          <circle cx="50" cy="50" r="7.5" fill="#ffb5c5" /></svg
+          <circle cx="50" cy="50" r="6.5" fill="#ffb5c5"></circle></svg
         ><span>NEX<span style="color: #ed3939">I</span>UM<i>.</i></span></a
       >
       <div class="nav-right">
         <div
-          class="online-badge"
+          class="online-badge connected"
           id="onlineBadge"
           title="Количество посетителей, подключённых прямо сейчас"
         >
@@ -1513,21 +1827,23 @@
             stroke-linejoin="round"
             aria-hidden="true"
           >
-            <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-            <circle cx="10" cy="7" r="4" />
+            <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="10" cy="7" r="4"></circle>
             <path
               d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
-            /></svg
+            ></path></svg
           ><span class="online-word">ONLINE</span
           ><span class="online-dot"></span
-          ><span class="online-count" id="onlineCount">—</span>
+          ><span class="online-count" id="onlineCount">1</span>
         </div>
         <nav class="links">
           <a href="#about">О клиенте</a><a href="#features">Возможности</a
-          ><a href="#download">Скачать</a>
+          ><a href="#shop">Магазин</a><a href="#download">Скачать</a
+          ><a class="auth" href="#download" aria-label="Авторизация"
+            >Авторизация</a
+          >
         </nav>
-        <a class="auth" href="#download">Авторизация</a
-        ><button
+        <button
           class="menu"
           aria-label="Открыть меню"
           onclick="document.querySelector('.links').classList.toggle('show')"
@@ -1537,6 +1853,138 @@
       </div>
     </header>
     <style>
+      /* Header refinement: unboxed wordmark, atom restored, navigation grouped in one frame */
+      .nav {
+        gap: clamp(14px, 2.4vw, 34px);
+      }
+      .brand {
+        gap: 11px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+      .brand .atom {
+        width: 43px;
+        height: 43px;
+        display: block;
+        flex: none;
+        animation: spin 18s linear infinite;
+        filter: drop-shadow(0 0 9px #ff526788);
+      }
+      .nav-right {
+        gap: clamp(12px, 2vw, 26px);
+      }
+      .links {
+        display: flex;
+        align-items: center;
+        gap: clamp(13px, 1.8vw, 25px);
+        padding: 11px 22px;
+        border: 1px solid #49303a;
+        border-radius: 25px;
+        background: linear-gradient(145deg, #21171cdd, #121216ed);
+        box-shadow:
+          inset 0 1px 0 #ffffff0a,
+          0 0 22px #ed393912;
+      }
+      .links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        padding: 0 10px;
+        border-radius: 12px;
+        transition:
+          background 0.25s ease,
+          color 0.25s ease,
+          transform 0.25s ease;
+        white-space: nowrap;
+      }
+      .links a:hover {
+        color: #fff;
+        background: #ed39391c;
+        transform: translateY(-1px);
+      }
+      .auth {
+        border-color: #653541;
+        background: linear-gradient(145deg, #24151b, #151419);
+        color: #f3dfe4;
+        box-shadow:
+          inset 0 1px 0 #ffffff0b,
+          0 0 18px #ed393914;
+      }
+      @media (max-width: 850px) {
+        .nav {
+          padding-left: 22px;
+          padding-right: 22px;
+        }
+        .links {
+          gap: 7px;
+          padding: 8px 11px;
+        }
+        .links a {
+          padding: 0 7px;
+          font-size: 12px;
+        }
+        .brand .atom {
+          width: 38px;
+          height: 38px;
+        }
+      }
+      @media (max-width: 700px) {
+        .nav {
+          min-height: 78px;
+        }
+        .nav-right {
+          gap: 8px;
+        }
+        .links {
+          display: none;
+        }
+        .links.show {
+          display: flex;
+          position: absolute;
+          right: 18px;
+          top: calc(100% + 12px);
+          padding: 13px;
+          background: #17171d;
+          border: 1px solid #49303a;
+          border-radius: 20px;
+          flex-direction: column;
+          align-items: stretch;
+          box-shadow: 0 12px 30px #0009;
+          z-index: 10;
+        }
+        .links.show a {
+          justify-content: flex-start;
+          padding: 8px 14px;
+        }
+        .auth {
+          min-width: 132px;
+          height: 46px;
+          font-size: 15px;
+          padding: 0 15px;
+        }
+        .brand {
+          font-size: 20px;
+        }
+      }
+      @media (max-width: 370px) {
+        .brand {
+          font-size: 16px;
+        }
+        .brand .atom {
+          width: 32px;
+          height: 32px;
+        }
+        .auth {
+          min-width: 112px;
+          font-size: 13px;
+          padding: 0 10px;
+        }
+      }</style
+    ><style>
       .links.show {
         display: flex;
         position: absolute;
@@ -1548,6 +1996,65 @@
         border-radius: 25px;
         flex-direction: column;
         box-shadow: 0 12px 30px #0009;
+      }
+      /* NEXIUM site icon motion: clean, continuous full rotations */
+      .brand {
+        gap: 0;
+      }
+      .hero-atom {
+        transform-origin: 50% 50%;
+        animation: nexiumSiteSpin 12s linear infinite;
+        filter: drop-shadow(0 0 10px #ff526766);
+      }
+      .auth-emblem svg {
+        transform-origin: 50% 50%;
+        animation: nexiumAuthSpin 16s linear infinite;
+        will-change: transform;
+        filter: drop-shadow(0 0 13px #ff477788);
+      }
+      .auth-emblem {
+        width: 76px;
+        height: 76px;
+        margin: 2px auto 12px;
+        display: grid;
+        place-items: center;
+        border: 1px solid #633342;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          #3a1722 0%,
+          #211018 68%,
+          #151116 100%
+        );
+        box-shadow:
+          0 0 24px #ed393922,
+          inset 0 0 18px #ed39391c;
+      }
+      .auth-emblem svg {
+        width: 58px;
+        height: 58px;
+      }
+      @keyframes nexiumSiteSpin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes nexiumAuthSpin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-atom,
+        .auth-emblem svg {
+          animation: none;
+        }
       }
     </style>
     <div class="auth-overlay" id="authOverlay" aria-hidden="true">
@@ -1563,29 +2070,29 @@
         <div class="auth-emblem">
           <svg viewBox="0 0 100 100" aria-hidden="true">
             <g fill="none" stroke="#ff7895" stroke-width="5.3">
-              <ellipse cx="50" cy="50" rx="43" ry="16" />
+              <ellipse cx="50" cy="50" rx="43" ry="16"></ellipse>
               <ellipse
                 cx="50"
                 cy="50"
                 rx="43"
                 ry="16"
                 transform="rotate(60 50 50)"
-              />
+              ></ellipse>
               <ellipse
                 cx="50"
                 cy="50"
                 rx="43"
                 ry="16"
                 transform="rotate(120 50 50)"
-              />
+              ></ellipse>
             </g>
-            <circle cx="50" cy="50" r="7.5" fill="#ffb5c5" />
+            <circle cx="50" cy="50" r="7.5" fill="#ffb5c5"></circle>
           </svg>
         </div>
         <div class="tag" style="text-align: center">NEXIUM ACCOUNT</div>
         <h2 class="auth-heading" id="authHeading">ВОЙТИ В NEXIUM</h2>
         <p class="auth-caption" id="authCaption">
-          Твой аккаунт. Твой стиль. Твой NEXIUM.
+          Рады снова видеть тебя в NEXIUM.
         </p>
         <div id="authForms">
           <div class="auth-tabs">
@@ -1603,7 +2110,7 @@
               type="email"
               autocomplete="email"
               placeholder="name@example.com"
-              required
+              required=""
             /><label class="auth-field" for="authPassword">ПАРОЛЬ</label
             ><input
               class="auth-input"
@@ -1612,12 +2119,17 @@
               autocomplete="current-password"
               minlength="6"
               placeholder="Минимум 6 символов"
-              required
+              required=""
             /><button class="auth-submit" id="authSubmit" type="submit">
               ВОЙТИ
             </button>
           </form>
-          <button class="auth-forgot" id="authForgot" type="button">
+          <button
+            class="auth-forgot"
+            id="authForgot"
+            type="button"
+            style="display: block"
+          >
             Забыли пароль?
           </button>
           <p
@@ -1627,7 +2139,7 @@
             aria-live="polite"
           ></p>
         </div>
-        <div id="authUser" class="auth-userbox" hidden>
+        <div id="authUser" class="auth-userbox" hidden="">
           <div class="auth-user-email" id="authUserEmail"></div>
           <button class="auth-logout" id="authLogout" type="button">
             ВЫЙТИ ИЗ АККАУНТА
@@ -1644,30 +2156,30 @@
             <svg class="hero-atom" viewBox="0 0 100 100">
               <defs>
                 <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                  <stop stop-color="#fff0f5" />
-                  <stop offset=".5" stop-color="#ff7895" />
-                  <stop offset="1" stop-color="#a9163b" />
+                  <stop stop-color="#fff0f5"></stop>
+                  <stop offset=".5" stop-color="#ff7895"></stop>
+                  <stop offset="1" stop-color="#a9163b"></stop>
                 </linearGradient>
               </defs>
               <g fill="none" stroke="url(#g)" stroke-width="5.3">
-                <ellipse cx="50" cy="50" rx="43" ry="16" />
+                <ellipse cx="50" cy="50" rx="43" ry="16"></ellipse>
                 <ellipse
                   cx="50"
                   cy="50"
                   rx="43"
                   ry="16"
                   transform="rotate(60 50 50)"
-                />
+                ></ellipse>
                 <ellipse
                   cx="50"
                   cy="50"
                   rx="43"
                   ry="16"
                   transform="rotate(120 50 50)"
-                />
+                ></ellipse>
               </g>
-              <circle cx="50" cy="50" r="7.5" fill="#ffb5c5" />
-              <circle cx="50" cy="50" r="3" fill="white" />
+              <circle cx="50" cy="50" r="7.5" fill="#ffb5c5"></circle>
+              <circle cx="50" cy="50" r="3" fill="white"></circle>
             </svg>
           </div>
           <p class="lead">
@@ -1725,10 +2237,28 @@
           </div>
         </div>
       </section>
+      <section class="section wrap" id="shop">
+        <div class="section-panel shop-panel">
+          <div class="tag">03 / STORE</div>
+          <h2>МАГАЗИН NEXIUM</h2>
+          <p class="sub">
+            Здесь будут доступны товары и дополнения NEXIUM. Мы скоро откроем
+            магазин.
+          </p>
+          <div class="shop-placeholder">
+            <span class="shop-mark">N</span>
+            <div>
+              <strong>МАГАЗИН СКОРО ОТКРОЕТСЯ</strong
+              ><small>Каталог товаров появится здесь</small>
+            </div>
+            <span class="shop-status">COMING SOON</span>
+          </div>
+        </div>
+      </section>
       <section class="wrap" id="download">
         <div class="download">
           <div>
-            <div class="tag">03 / DOWNLOAD</div>
+            <div class="tag">04 / DOWNLOAD</div>
             <h2>READY TO ENTER?</h2>
             <p class="sub">
               Клиент пока находится в разработке. Следи за обновлениями.
@@ -1742,7 +2272,7 @@
               role="timer"
               aria-live="off"
             >
-              14:00:00
+              13:17:16
             </div>
             <div class="release-units">
               <span>ДНИ</span><span>ЧАСЫ</span><span>МИНУТЫ</span>
@@ -1956,6 +2486,25 @@
         } catch (e) {
           count.textContent = "—";
         }
+      })();
+    </script>
+    <script>
+      (() => {
+        const el = document.getElementById("releaseTimer");
+        if (!el) return;
+        const deadline = Date.parse("2027-01-04T09:23:00Z");
+        const pad = (n) => String(n).padStart(2, "0");
+        function update() {
+          const left = Math.max(0, deadline - Date.now());
+          const total = Math.floor(left / 1000);
+          const days = Math.floor(total / 86400);
+          const hours = Math.floor((total % 86400) / 3600);
+          const minutes = Math.floor((total % 3600) / 60);
+          el.textContent = days + ":" + pad(hours) + ":" + pad(minutes);
+          if (left <= 0) clearInterval(timer);
+        }
+        update();
+        const timer = setInterval(update, 1000);
       })();
     </script>
     <script>
@@ -2192,24 +2741,164 @@
         const timer = setInterval(update, 1000);
       })();
     </script>
-    <script>
-      (() => {
-        const el = document.getElementById("releaseTimer");
-        if (!el) return;
-        const deadline = Date.parse("2027-01-04T09:23:00Z");
-        const pad = (n) => String(n).padStart(2, "0");
-        function update() {
-          const left = Math.max(0, deadline - Date.now());
-          const total = Math.floor(left / 1000);
-          const days = Math.floor(total / 86400);
-          const hours = Math.floor((total % 86400) / 3600);
-          const minutes = Math.floor((total % 3600) / 60);
-          el.textContent = days + ":" + pad(hours) + ":" + pad(minutes);
-          if (left <= 0) clearInterval(timer);
+    <style id="nexium-nested-header-final">
+      /* Outer header frame + one nested navigation frame */
+      .nav {
+        min-height: 104px;
+        width: min(1440px, calc(100% - 5vw));
+        padding: 12px clamp(18px, 2.5vw, 38px);
+        gap: clamp(14px, 2vw, 30px);
+        border: 1px solid #49303a;
+        background: linear-gradient(
+          145deg,
+          rgba(27, 24, 29, 0.97),
+          rgba(12, 12, 16, 0.96)
+        );
+        border-radius: 38px;
+        box-shadow:
+          inset 0 1px 0 #ffffff0b,
+          0 12px 38px #0005,
+          0 0 28px #ed39390b;
+      }
+      .brand {
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: clamp(12px, 1.6vw, 22px);
+        min-width: 0;
+      }
+      .links {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: nowrap;
+        gap: clamp(5px, 0.8vw, 13px);
+        padding: 8px 11px;
+        border: 1px solid #70404d;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #24181f, #151419);
+        box-shadow:
+          inset 0 1px 0 #ffffff10,
+          0 0 20px #ed393916;
+      }
+      .links a {
+        min-height: 40px;
+        padding: 0 clamp(8px, 1vw, 15px);
+        border-radius: 13px;
+        color: #c9bdc1;
+        font-size: 13px;
+      }
+      .links a:hover {
+        color: #fff;
+        background: #ed393922;
+      }
+      .links .auth {
+        min-width: 0;
+        height: 40px;
+        min-height: 40px;
+        margin: 0 0 0 3px;
+        padding: 0 17px;
+        border: 1px solid #a34a60;
+        border-radius: 13px;
+        background: linear-gradient(145deg, #421d29, #21151b);
+        color: #ffe8ee;
+        font-weight: 700;
+        box-shadow:
+          inset 0 1px 0 #ffffff12,
+          0 0 15px #ed39391c;
+      }
+      @media (max-width: 1050px) {
+        .nav {
+          width: calc(100% - 28px);
+          padding: 10px 18px;
         }
-        update();
-        const timer = setInterval(update, 1000);
-      })();
-    </script>
+        .nav-right {
+          gap: 9px;
+        }
+        .links {
+          gap: 2px;
+          padding: 7px;
+        }
+        .links a {
+          padding: 0 8px;
+          font-size: 11px;
+        }
+        .online-badge {
+          margin: 0;
+          padding: 0 9px;
+        }
+      }
+      @media (max-width: 700px) {
+        .nav {
+          min-height: 76px;
+          width: calc(100% - 20px);
+          padding: 8px 14px;
+          border-radius: 29px;
+        }
+        .nav-right {
+          gap: 8px;
+        }
+        .links {
+          display: none;
+        }
+        .links.show {
+          display: flex;
+          position: absolute;
+          right: 10px;
+          top: calc(100% + 10px);
+          z-index: 20;
+          min-width: 210px;
+          padding: 12px;
+          border: 1px solid #70404d;
+          border-radius: 20px;
+          background: linear-gradient(145deg, #24181f, #111116);
+          flex-direction: column;
+          align-items: stretch;
+          gap: 4px;
+          box-shadow: 0 14px 35px #000b;
+        }
+        .links.show a {
+          justify-content: flex-start;
+          min-height: 40px;
+          padding: 0 13px;
+          font-size: 13px;
+        }
+        .links.show .auth {
+          justify-content: center;
+          margin: 5px 0 0;
+        }
+        .brand {
+          font-size: 18px;
+        }
+        .brand .atom {
+          width: 35px;
+          height: 35px;
+        }
+      }
+      @media (max-width: 390px) {
+        .nav {
+          padding: 7px 10px;
+        }
+        .brand {
+          font-size: 15px;
+        }
+        .brand .atom {
+          width: 30px;
+          height: 30px;
+        }
+        .online-badge {
+          display: none;
+        }
+        .menu {
+          width: 30px;
+        }
+      }
+    </style>
   </body>
 </html>
